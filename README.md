@@ -14,7 +14,7 @@ Every voice here is synthetic (macOS `say`); no real caller is recorded.
 | `recordings/refill-request-street-noise.wav` | Samantha (en-US) | The same recording under city street noise at 6 dB SNR |
 | `recordings/tricky-drug-names-clean.wav` | Daniel (en-GB) | A spelled surname and three hard drug names |
 
-Raw URL pattern:
+Raw URL pattern (the scenarios pin a commit SHA in place of `main`):
 `https://raw.githubusercontent.com/scott-lowe-vapi/sims-demo-recordings/main/recordings/<file>`
 
 ## How they were made
