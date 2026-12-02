@@ -3,8 +3,8 @@
 Public audio for the recording-replay simulations in
 `scott-lowe-vapi/gitops-sims-demos` (private). A Vapi transcript replay
 fetches its `recordingUrl` when each run starts, so these files must stay
-at a stable public HTTPS URL. Don't rename or rewrite a file in place: add a
-new file and point the scenario at it, so older runs stay reproducible.
+at a stable public HTTPS URL. Once a scenario depends on a file, don't rewrite it in place: add a new
+file and point the scenario at it, so older runs stay reproducible.
 
 Every voice here is synthetic (macOS `say`); no real caller is recorded.
 
@@ -26,7 +26,8 @@ python3 tools/mix.py a.wav refill-request-clean.wav
 python3 tools/mix.py a.wav refill-request-street-noise.wav city16.wav 6
 ```
 
-`tools/mix.py` adds 4 s of lead-in (so the assistant's greeting finishes
-before the caller speaks) and, optionally, mixes a looped noise bed at a
+`tools/mix.py` adds 12 s of lead-in and a 5 s tail (the assistant greets
+6–10 s into a replay call and the transcriber drops caller audio while it
+speaks, so the caller starts after the greeting) and, optionally, mixes a looped noise bed at a
 target SNR measured against the voiced samples. The street noise is Vapi's
 bundled `city` background sound (Freesound 805343 by Colonnades, CC0-1.0).

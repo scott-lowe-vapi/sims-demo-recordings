@@ -7,7 +7,11 @@ import math
 import sys
 import wave
 
-PAD_SECONDS = 4.0
+# The assistant greets about 6-10 s into a replay call, and the transcriber
+# drops caller audio while it speaks (measured on prod, 2026-12-02), so the
+# caller starts after the greeting and the tail lets the last words finalize.
+PAD_SECONDS = 12.0
+TAIL_SECONDS = 5.0
 
 
 def read(path):
@@ -25,7 +29,7 @@ speech = read(sys.argv[1])
 voiced = [s for s in speech if abs(s) > 300]
 speech_rms = rms(voiced)
 pad = array.array("h", [0] * int(16000 * PAD_SECONDS))
-out = pad + speech + array.array("h", [0] * 16000)
+out = pad + speech + array.array("h", [0] * int(16000 * TAIL_SECONDS))
 
 if len(sys.argv) > 3:
     noise = read(sys.argv[3])
